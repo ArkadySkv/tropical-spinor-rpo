@@ -1,0 +1,128 @@
+{
+  "ablation_progression": [
+    {
+      "id": "Approach 1",
+      "name": "Naive T(SU(2) x R^3) + F2 Glare Gate",
+      "range_m": "12 -> 1.5",
+      "pos_err_cm": 4.6,
+      "rot_err_deg": 3.107,
+      "delta_v_ms": 2.64,
+      "fov_lock_pct": 42.36,
+      "status": "Baseline"
+    },
+    {
+      "id": "Approach 2",
+      "name": "Global Cayley-Rodrigues + Belavkin Bloch Filter",
+      "range_m": "12 -> 1.5",
+      "pos_err_cm": 0.64,
+      "rot_err_deg": 33.82,
+      "delta_v_ms": 1.27,
+      "fov_lock_pct": 71.4,
+      "status": "Failed (Equator Singularity)"
+    },
+    {
+      "id": "Approach 3",
+      "name": "Hemisphere S^3_+ + O(1) SU(2) Intercept + QNG",
+      "range_m": "12 -> 1.5",
+      "pos_err_cm": 6.71,
+      "rot_err_deg": 0.62,
+      "delta_v_ms": 3.27,
+      "fov_lock_pct": 94.95,
+      "status": "Close-Range Breakthrough"
+    },
+    {
+      "id": "Approach 4",
+      "name": "Linear Extrapolation Far-Range Transfer",
+      "range_m": "500 -> 1.5",
+      "pos_err_cm": 3892.38,
+      "rot_err_deg": 18.99,
+      "delta_v_ms": 21.011,
+      "fov_lock_pct": 64.1,
+      "status": "Failed (Coriolis Drift)"
+    },
+    {
+      "id": "Approach 5",
+      "name": "Curved Ehresmann Connection (Unforced Sim)",
+      "range_m": "500 -> 1.5",
+      "pos_err_cm": 17151.37,
+      "rot_err_deg": 18.973,
+      "delta_v_ms": 18.15,
+      "fov_lock_pct": 69.96,
+      "status": "Failed (CW ODE Sign Mismatch)"
+    },
+    {
+      "id": "Approach 6",
+      "name": "Two-Echelon 1km CW Transfer (Short Brake)",
+      "range_m": "1017.8 -> 1.5",
+      "pos_err_cm": 15290.98,
+      "rot_err_deg": 22.029,
+      "delta_v_ms": 29.55,
+      "fov_lock_pct": 75.1,
+      "status": "Failed (Gate Overshoot)"
+    },
+    {
+      "id": "Approach 7",
+      "name": "Two-Echelon 1km + Entry-Anchored Quintic S-Curve",
+      "range_m": "1017.8 -> 1.5",
+      "pos_err_cm": 67.8,
+      "rot_err_deg": 1.359,
+      "delta_v_ms": 31.063,
+      "fov_lock_pct": 66.9,
+      "status": "Attitude Solved (< 1.5 deg)"
+    },
+    {
+      "id": "Approach 8 (Ours)",
+      "name": "Inflection Zero-Vel + Bellman Manifold + LTV-LQR",
+      "range_m": "1017.8 -> 1.5",
+      "pos_err_cm": 0.22,
+      "rot_err_deg": 0.895,
+      "delta_v_ms": 16.802,
+      "fov_lock_pct": 95.39,
+      "status": "CHAMPION (All Limits Beat)"
+    }
+  ],
+  "speedplus_v2_benchmark": {
+    "synthetic": {
+      "mekf_rot": 0.715,
+      "ours_rot": 0.552,
+      "mekf_pos_cm": 1.86,
+      "ours_pos_cm": 1.17
+    },
+    "lightbox": {
+      "mekf_rot": 1.46,
+      "ours_rot": 0.744,
+      "mekf_pos_cm": 3.75,
+      "ours_pos_cm": 1.5
+    },
+    "sunlamp": {
+      "mekf_rot": 4.243,
+      "ours_rot": 3.03,
+      "mekf_pos_cm": 10.48,
+      "ours_pos_cm": 4.78
+    }
+  },
+  "cuda_kernel_scaling": [
+    {
+      "batch_B": 1,
+      "total_us": 5.53,
+      "per_spacecraft_us": 5.5341
+    },
+    {
+      "batch_B": 64,
+      "total_us": 5.58,
+      "per_spacecraft_us": 0.0872
+    },
+    {
+      "batch_B": 256,
+      "total_us": 5.48,
+      "per_spacecraft_us": 0.0214
+    },
+    {
+      "batch_B": 1024,
+      "total_us": 6.02,
+      "per_spacecraft_us": 0.0059
+    }
+  ],
+  "f2_full_hd_frame_us": 169.32,
+  "speedup_vs_pytorch_eager": 84.07
+}
