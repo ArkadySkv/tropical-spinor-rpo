@@ -17,3 +17,8 @@ paper/*.toc
 paper/main.tex
 paper/references.bib
 SCIENTIFIC_PAPERS.md
+
+# Virtual environments
+.venv*/
+venv*/
+.env/
