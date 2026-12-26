@@ -1,6 +1,6 @@
 # `tropical-spinor-rpo`: Sub-Microsecond Riemannian–Tropical Rendezvous and Docking with Tumbling Orbital Debris
 
-[![DOI](https://shields.io)](https://zenodo.org)
+[![DOI](https://shields.io)]([https://zenodo.org](https://zenodo.org/records/25637150))
 [![CUDA](https://shields.io)](csrc/riemannian_belavkin_rpo.cu)
 [![Dataset](https://shields.io)](scripts/eval_speedplus_real_shadow_tensor.py)
 [![License: MIT](https://shields.io)](LICENSE)
